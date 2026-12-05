@@ -13,7 +13,9 @@
     "./surface",
     "./metadata",
     "./tailwind.css",
-    "./capability"
+    "./capability",
+    "./alert",
+    "./input"
   ],
   "owns": [
     "ui-primitives",
