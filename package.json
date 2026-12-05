@@ -13,7 +13,9 @@
     "./surface": "./app/components/UiSurface.vue",
     "./metadata": "./component-metadata.json",
     "./tailwind.css": "./tailwind.css",
-    "./capability": "./capability.json"
+    "./capability": "./capability.json",
+    "./alert": "./app/components/UiAlert.vue",
+    "./input": "./app/components/UiInput.vue"
   },
   "scripts": {
     "typecheck": "nuxt prepare && nuxt typecheck",

@@ -17,7 +17,8 @@
           "enum": [
             "primary",
             "secondary",
-            "link"
+            "link",
+            "danger"
           ],
           "default": "primary"
         },
@@ -58,6 +59,13 @@
         },
         "required": {
           "type": "boolean"
+        },
+        "itemLabels": {
+          "type": "object"
+        },
+        "emptyOption": {
+          "type": "boolean",
+          "default": false
         }
       },
       "slots": [],
@@ -135,6 +143,62 @@
         "default"
       ],
       "events": []
+    },
+    {
+      "id": "UiAlert",
+      "export": "./alert",
+      "props": {
+        "tone": {
+          "enum": [
+            "error",
+            "success",
+            "info",
+            "warning"
+          ],
+          "default": "info"
+        },
+        "title": {
+          "type": "string"
+        },
+        "focusOnMount": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "slots": [
+        "default"
+      ],
+      "events": []
+    },
+    {
+      "id": "UiInput",
+      "export": "./input",
+      "props": {
+        "modelValue": {
+          "type": "string",
+          "required": true
+        },
+        "type": {
+          "enum": [
+            "text",
+            "search",
+            "email"
+          ],
+          "default": "text"
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": false
+        },
+        "required": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "slots": [],
+      "events": [
+        "update:modelValue"
+      ]
     }
   ]
 }
