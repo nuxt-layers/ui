@@ -16,7 +16,7 @@ No service, persistence, authentication or initialisation port. Consumers supply
 | --- | --- | --- |
 | UiButton / `@nuxt-layers/ui/button` | type: button (default), submit, reset; variant: primary (default), secondary, link; disabled, busy: boolean | default slot; click: MouseEvent; busy disables native control |
 | UiSelectMenu / `@nuxt-layers/ui/select-menu` | modelValue: string; items: readonly string[]; placeholder: string; disabled, required: boolean | update:modelValue: string (v-model); native select semantics and keyboard type-ahead; unique nonempty options; empty string reserved for placeholder |
-| UiTable / `@nuxt-layers/ui/table` | data: readonly T[]; columns: readonly {accessorKey:string,header:string}[]; label: nonempty localised string; rowKey?: keyof T & string | optional cell slot {row:T,column,value:unknown}; default renders primitive values and arrays as text; use unique column keys and stable unique rowKey for changing lists |
+| UiTable / `@nuxt-layers/ui/table` | data: readonly T[]; columns: readonly {accessorKey:string,header:string}[]; label: nonempty localised string; rowKey?: keyof T & string | optional cell slot {row:T,column,value:unknown,text:string}; default renders primitive values and arrays as text; use unique column keys and stable unique rowKey for changing lists |
 | UiBadge / `@nuxt-layers/ui/badge` | tone: neutral (default), success, warning, error | default slot; no colour-only meaning |
 | UiSurface / `@nuxt-layers/ui/surface` | as: article, aside, div, section (default); labelledBy?: string | default slot |
 

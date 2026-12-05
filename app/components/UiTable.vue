@@ -6,7 +6,7 @@ const props = defineProps<{
   label: string
   rowKey?: keyof T & string
 }>()
-defineSlots<{ cell(props: { row: T; column: Column; value: unknown }): unknown }>()
+defineSlots<{ cell?(props: { row: T; column: Column; value: unknown; text: string }): unknown }>()
 function valueOf(row: T, key: string): unknown {
   return Object.hasOwn(row, key) ? (row as Record<string, unknown>)[key] : undefined
 }
@@ -33,7 +33,7 @@ function display(value: unknown): string {
       <tbody>
         <tr v-for="(row, index) in data" :key="keyOf(row, index)">
           <td v-for="column in columns" :key="column.accessorKey" class="border-b border-edge-base-default p-step-sm align-top">
-            <slot name="cell" :row="row" :column="column" :value="valueOf(row, column.accessorKey)">{{ display(valueOf(row, column.accessorKey)) }}</slot>
+            <slot name="cell" :row="row" :column="column" :value="valueOf(row, column.accessorKey)" :text="display(valueOf(row, column.accessorKey))">{{ display(valueOf(row, column.accessorKey)) }}</slot>
           </td>
         </tr>
       </tbody>
