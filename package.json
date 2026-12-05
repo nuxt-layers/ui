@@ -1,24 +1,41 @@
 {
-  "name": "@nuxt4-layers/ui",
-  "version": "0.0.0",
+  "name": "@nuxt-layers/ui",
+  "version": "0.1.0",
   "private": true,
   "type": "module",
+  "description": "Reusable semantic presentation components for Nuxt Layers",
   "exports": {
     ".": "./nuxt.config.ts",
-    "./theme": "./app/utils/theme.ts",
-    "./tokens.css": "./app/assets/css/tokens.css"
+    "./button": "./app/components/UiButton.vue",
+    "./select-menu": "./app/components/UiSelectMenu.vue",
+    "./table": "./app/components/UiTable.vue",
+    "./badge": "./app/components/UiBadge.vue",
+    "./surface": "./app/components/UiSurface.vue",
+    "./metadata": "./component-metadata.json",
+    "./tailwind.css": "./tailwind.css",
+    "./capability": "./capability.json"
   },
   "scripts": {
+    "postinstall": "nuxt prepare",
     "typecheck": "nuxt typecheck",
-    "test": "vitest run",
-    "check": "pnpm typecheck && pnpm test"
+    "check:contract": "node scripts/check-contract.mjs",
+    "check": "pnpm typecheck && pnpm check:contract"
+  },
+  "peerDependencies": {
+    "nuxt": "^4.6.4",
+    "vue": "^3.5.0"
   },
   "devDependencies": {
-    "@types/node": "^24.5.2",
-    "nuxt": "^4.6.4",
-    "typescript": "^5.9.2",
-    "vitest": "^3.2.4",
-    "vue-tsc": "^3.0.8"
+    "nuxt": "4.7.1",
+    "vue": "3.5.46",
+    "vue-router": "5.6.0",
+    "@types/node": "26.6.11",
+    "typescript": "6.0.3",
+    "vue-tsc": "3.3.14"
   },
-  "packageManager": "pnpm@10.17.1"
+  "packageManager": "pnpm@12.25.1",
+  "engines": {
+    "node": "26.14.0",
+    "pnpm": "12.25.1"
+  }
 }

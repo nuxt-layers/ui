@@ -1,0 +1,4 @@
+# Build scripts required by approved dependencies.
+allowBuilds:
+  esbuild: true
+  '@swc/core': true

@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "components": [
+    {
+      "id": "UiButton",
+      "export": "./button",
+      "props": {
+        "type": {
+          "enum": [
+            "button",
+            "submit",
+            "reset"
+          ],
+          "default": "button"
+        },
+        "variant": {
+          "enum": [
+            "primary",
+            "secondary",
+            "link"
+          ],
+          "default": "primary"
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": false
+        },
+        "busy": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "slots": [
+        "default"
+      ],
+      "events": [
+        "click"
+      ]
+    },
+    {
+      "id": "UiSelectMenu",
+      "export": "./select-menu",
+      "props": {
+        "modelValue": {
+          "type": "string",
+          "required": true
+        },
+        "items": {
+          "type": "array",
+          "items": "string",
+          "required": true
+        },
+        "placeholder": {
+          "type": "string"
+        },
+        "disabled": {
+          "type": "boolean"
+        },
+        "required": {
+          "type": "boolean"
+        }
+      },
+      "slots": [],
+      "events": [
+        "update:modelValue"
+      ]
+    },
+    {
+      "id": "UiTable",
+      "export": "./table",
+      "props": {
+        "data": {
+          "type": "array",
+          "items": "object",
+          "required": true
+        },
+        "columns": {
+          "type": "array",
+          "items": {
+            "accessorKey": "string",
+            "header": "string"
+          },
+          "required": true
+        },
+        "label": {
+          "type": "string",
+          "required": true
+        },
+        "rowKey": {
+          "type": "string"
+        }
+      },
+      "slots": [
+        "cell"
+      ],
+      "events": []
+    },
+    {
+      "id": "UiBadge",
+      "export": "./badge",
+      "props": {
+        "tone": {
+          "enum": [
+            "neutral",
+            "success",
+            "warning",
+            "error"
+          ],
+          "default": "neutral"
+        }
+      },
+      "slots": [
+        "default"
+      ],
+      "events": []
+    },
+    {
+      "id": "UiSurface",
+      "export": "./surface",
+      "props": {
+        "as": {
+          "enum": [
+            "article",
+            "aside",
+            "div",
+            "section"
+          ],
+          "default": "section"
+        },
+        "labelledBy": {
+          "type": "string"
+        }
+      },
+      "slots": [
+        "default"
+      ],
+      "events": []
+    }
+  ]
+}

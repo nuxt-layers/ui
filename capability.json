@@ -1,11 +1,36 @@
 {
   "schemaVersion": 1,
   "id": "ui",
-  "package": "@nuxt4-layers/ui",
-  "kind": "foundation",
-  "description": "Reusable presentation primitives, semantic design tokens and accessibility-safe UI defaults.",
-  "publicExports": [".", "./theme", "./tokens.css"],
-  "owns": ["semantic-presentation-tokens", "ui-primitives", "theme-validation", "theme-application"],
-  "excludes": ["authentication", "authorization", "application-navigation", "account-management", "preference-persistence"],
+  "package": "@nuxt-layers/ui",
+  "kind": "presentation",
+  "description": "Reusable presentation primitives using Theme Manager's public semantic lexicon.",
+  "publicExports": [
+    ".",
+    "./button",
+    "./select-menu",
+    "./table",
+    "./badge",
+    "./surface",
+    "./metadata",
+    "./tailwind.css",
+    "./capability"
+  ],
+  "owns": [
+    "ui-primitives",
+    "local-interaction-intents",
+    "component-metadata"
+  ],
+  "excludes": [
+    "semantic-presentation-tokens",
+    "theme-validation",
+    "theme-application",
+    "theme-persistence",
+    "authentication",
+    "authorization",
+    "application-navigation",
+    "account-management",
+    "preference-persistence",
+    "page-definition"
+  ],
   "dependencies": []
 }

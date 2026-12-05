@@ -1,23 +1,20 @@
 name: Quality
-
 on:
   pull_request:
   push:
-    branches: [main]
-
+    branches: [master]
 permissions:
   contents: read
-
 jobs:
   quality:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          version: 10.17.1
-      - uses: actions/setup-node@v4
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         with:
-          node-version: 22
-      - run: pnpm install --no-frozen-lockfile
-      - run: pnpm check
+          node-version-file: .node-version
+          package-manager-cache: false
+      - run: npm exec --yes --package=corepack@0.36.0 -- corepack pnpm install --frozen-lockfile
+      - run: npm exec --yes --package=corepack@0.36.0 -- corepack pnpm check

@@ -1,13 +1,7 @@
-# @nuxt4-layers/ui
+# @nuxt-layers/ui
 
-Reusable Nuxt 4 presentation foundation for the `nuxt4-layers` platform.
+Reusable Vue/Nuxt presentation components using the Theme Manager semantic lexicon. UI owns component rendering and local interaction semantics, not theme definitions, business state, routing or authorisation.
 
-The layer owns semantic design tokens, accessibility-safe presentation defaults, validated theme application, and explicitly public UI primitives. It does **not** own authentication, authorization, account settings, application navigation data, or preference persistence.
+This repository follows the [Nuxt Layers machine-assisted development protocol](https://github.com/nuxt-layers/architecture/blob/master/CONTRIBUTING.md). Components are developed incrementally against actual consuming artefacts; behavioural acceptance takes place in those artefacts.
 
-## Public surface
-
-- `@nuxt4-layers/ui` — Nuxt layer
-- `@nuxt4-layers/ui/theme` — theme types and validation/application helpers
-- `UiSurface` — representative accessible presentation primitive
-
-See `docs/contracts.md` for the bounded contract.
+See [CONTRACT.md](CONTRACT.md) for public imports, typed properties, events, styling composition and limitations.
