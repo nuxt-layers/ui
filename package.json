@@ -16,10 +16,10 @@
     "./capability": "./capability.json"
   },
   "scripts": {
-    "postinstall": "nuxt prepare",
-    "typecheck": "nuxt typecheck",
+    "typecheck": "nuxt prepare && nuxt typecheck",
     "check:contract": "node scripts/check-contract.mjs",
-    "check": "pnpm typecheck && pnpm check:contract"
+    "check": "pnpm typecheck && pnpm check:contract",
+    "dev:prepare": "nuxt prepare"
   },
   "peerDependencies": {
     "nuxt": "^4.6.4",
