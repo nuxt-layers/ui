@@ -3,7 +3,7 @@
 Development increment 1: generic accessible Vue components; no business state, network calls, permissions, durable state, theme definitions or runtime component registry. Theme Manager is the only authority for effective semantic tokens; UI remains functional without styling. No external component framework.
 
 ## Install
-Use `@nuxt-layers/ui` at the accepted development revision, with Nuxt 4.7.1 and Vue 3.5.46. A host may extend the layer (`extends: ['@nuxt-layers/ui']`) for auto-imports, or import the named public SFC subpaths directly. Direct imports do not require layer extension. Include `@import '@nuxt-layers/ui/tailwind.css';` or `@source '<host-relative-path-to-node_modules>/@nuxt-layers/ui/app/components';` in the host's existing Theme Manager Tailwind pipeline. The source stylesheet declares source discovery only; never import a second theme or CSS reset.
+Use `@nuxt-layers/ui` at the accepted development revision, with Nuxt 4.7.1 and Vue 3.5.46. The host extends the layer (`extends: ['@nuxt-layers/ui']`) once to register the public components. Consumers use their documented names in templates or import them from Nuxt's generated `#components` module. This is the supported typed Nuxt composition boundary, including installed artefact layers. The SFC subpath exports identify component source for discovery; direct TypeScript imports from those subpaths are not currently a verified consumer interface. Include `@import '@nuxt-layers/ui/tailwind.css';` or `@source '<host-relative-path-to-node_modules>/@nuxt-layers/ui/app/components';` in the host's existing Theme Manager Tailwind pipeline. The source stylesheet declares source discovery only; never import a second theme or CSS reset.
 
 ## Settings
 None. Labels, visible copy, and semantic variants are supplied by the caller. Theme Manager and localisation remain host-composed.
@@ -12,7 +12,7 @@ None. Labels, visible copy, and semantic variants are supplied by the caller. Th
 No service, persistence, authentication or initialisation port. Consumers supply props, slots and handlers; business decisions remain with the source owner.
 
 ## Client and server functions
-| Component / public import | Props | Slots / events |
+| Component / source export | Props | Slots / events |
 | --- | --- | --- |
 | UiButton / `@nuxt-layers/ui/button` | type: button (default), submit, reset; variant: primary (default), secondary, link; disabled, busy: boolean | default slot; click: MouseEvent; busy disables native control |
 | UiSelectMenu / `@nuxt-layers/ui/select-menu` | modelValue: string; items: readonly string[]; placeholder: string; disabled, required: boolean | update:modelValue: string (v-model); native select semantics and keyboard type-ahead; unique nonempty options; empty string reserved for placeholder |
@@ -23,8 +23,8 @@ No service, persistence, authentication or initialisation port. Consumers supply
 Example (Vue SFC):
 ```vue
 <script setup lang="ts">
-import UiButton from '@nuxt-layers/ui/button'
-import UiSelectMenu from '@nuxt-layers/ui/select-menu'
+import { UiButton, UiSelectMenu } from '#components'
+import { ref } from 'vue'
 const selected = ref('')
 </script>
 <template>
