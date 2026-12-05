@@ -14,13 +14,18 @@ No service, persistence, authentication or initialisation port. Consumers supply
 ## Client and server functions
 | Component / source export | Props | Slots / events |
 | --- | --- | --- |
-| UiButton / `@nuxt-layers/ui/button` | type: button (default), submit, reset; variant: primary (default), secondary, link, danger; disabled, busy: boolean | default slot; click: MouseEvent; busy disables native control |
+| UiButton / `@nuxt-layers/ui/button` | type: button (default), submit, reset; variant: primary (default), secondary, link, danger; disabled, busy, touchTarget: boolean (default false; minimum 44 CSS px on both axes when true) | default slot; click: MouseEvent; busy disables native control |
 | UiSelectMenu / `@nuxt-layers/ui/select-menu` | modelValue: string; items: readonly string[]; placeholder: string; itemLabels?: Readonly<Record<string,string>>; emptyOption?: boolean (default false); disabled, required: boolean | update:modelValue: string (v-model); native select semantics and keyboard type-ahead; unique nonempty options; empty string reserved for placeholder; itemLabels changes display only; emptyOption permits a blank option even when required (native validation remains) |
 | UiTable / `@nuxt-layers/ui/table` | data: readonly T[]; columns: readonly {accessorKey:string,header:string}[]; label: nonempty localised string; rowKey?: keyof T & string | optional cell slot {row:T,column,value:unknown,text:string}; default renders primitive values and arrays as text; use unique column keys and stable unique rowKey for changing lists |
 | UiBadge / `@nuxt-layers/ui/badge` | tone: neutral (default), success, warning, error | default slot; no colour-only meaning |
 | UiAlert / `@nuxt-layers/ui/alert` | tone: error, success, info (default), warning; title?: string; focusOnMount: boolean (default false) | default slot; alert/status semantics; explicit error focus on mount |
 | UiInput / `@nuxt-layers/ui/input` | modelValue: string; type: text (default), search, email; disabled, required: boolean | update:modelValue: string; native input attributes including id, maxlength and aria-describedby pass through |
 | UiSurface / `@nuxt-layers/ui/surface` | as: article, aside, div, section (default); labelledBy?: string | default slot |
+
+| UiWorkspace / `@nuxt-layers/ui/workspace` | none | toolbar, navigation, default; layout reflows below 48rem of available container width; caller owns landmarks and navigation controls |
+| UiAdaptiveRow / `@nuxt-layers/ui/adaptive-row` | none | default, actions, details; actions move below content under 34rem of available row width; details remain full-width |
+
+The adaptive primitives use intrinsic grids and named CSS containers; thresholds are structural layout constraints, not competing design tokens. Consumers may use the workspace container name `workspace` for local responsive affordances and supply localised labels, selection and focus behaviour. Actions remain in one DOM order. The touch target option is an accessibility minimum, not a new theme scale. Neither primitive owns a route, category, authorisation or business state.
 
 Example (Vue SFC):
 ```vue

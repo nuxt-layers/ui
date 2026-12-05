@@ -5,7 +5,8 @@ const props = withDefaults(defineProps<{
   variant?: 'primary' | 'secondary' | 'link' | 'danger'
   disabled?: boolean
   busy?: boolean
-}>(), { type: 'button', variant: 'primary', disabled: false, busy: false })
+  touchTarget?: boolean
+}>(), { type: 'button', variant: 'primary', disabled: false, busy: false, touchTarget: false })
 const variants = {
   primary: 'border-edge-primary-default bg-fill-primary-default text-pen-primary-default hover:border-edge-primary-hover hover:bg-fill-primary-hover hover:text-pen-primary-hover active:bg-fill-primary-pressed active:text-pen-primary-pressed focus-visible:outline-edge-primary-focus disabled:border-edge-primary-disabled disabled:bg-fill-primary-disabled disabled:text-pen-primary-disabled',
   secondary: 'border-edge-base-default bg-fill-base-default text-pen-base-default hover:border-edge-base-hover hover:bg-fill-base-hover hover:text-pen-base-hover active:bg-fill-base-pressed active:text-pen-base-pressed focus-visible:outline-edge-base-focus disabled:border-edge-base-disabled disabled:bg-fill-base-disabled disabled:text-pen-base-disabled',
@@ -18,8 +19,8 @@ defineEmits<{ click: [event: MouseEvent] }>()
 
 <template>
   <button :type="type" :disabled="disabled || busy" :aria-busy="busy || undefined"
-    class="inline-flex min-h-8 max-w-full items-center justify-center rounded-control border px-step-sm py-step-xs text-body font-medium focus-visible:outline-focus focus-visible:outline-offset-focus disabled:cursor-not-allowed"
-    :class="style" @click="$emit('click', $event)">
+    class="inline-flex max-w-full items-center justify-center rounded-control border px-step-sm py-step-xs text-body font-medium focus-visible:outline-focus focus-visible:outline-offset-focus disabled:cursor-not-allowed"
+    :class="[style, touchTarget ? 'min-h-[44px] min-w-[44px]' : 'min-h-8']" @click="$emit('click', $event)">
     <slot />
   </button>
 </template>
