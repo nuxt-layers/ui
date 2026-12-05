@@ -1,0 +1,2 @@
+/* Host includes these sources in its existing Theme Manager utility pipeline. */
+@source './app/components';

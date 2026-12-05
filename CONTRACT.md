@@ -1,0 +1,48 @@
+# UI public consumer contract
+
+Development increment 1: generic accessible Vue components; no business state, network calls, permissions, durable state, theme definitions or runtime component registry. Theme Manager is the only authority for effective semantic tokens; UI remains functional without styling. No external component framework.
+
+## Install
+Use `@nuxt-layers/ui` at the accepted development revision, with Nuxt 4.7.1 and Vue 3.5.46. The host extends the layer (`extends: ['@nuxt-layers/ui']`) once to register the public components. Consumers use their documented names in templates or import them from Nuxt's generated `#components` module. This is the supported typed Nuxt composition boundary, including installed artefact layers. The SFC subpath exports identify component source for discovery; direct TypeScript imports from those subpaths are not currently a verified consumer interface. Include `@import '@nuxt-layers/ui/tailwind.css';` or `@source '<host-relative-path-to-node_modules>/@nuxt-layers/ui/app/components';` in the host's existing Theme Manager Tailwind pipeline. The source stylesheet declares source discovery only; never import a second theme or CSS reset.
+
+## Settings
+None. Labels, visible copy, and semantic variants are supplied by the caller. Theme Manager and localisation remain host-composed.
+
+## Host passes
+No service, persistence, authentication or initialisation port. Consumers supply props, slots and handlers; business decisions remain with the source owner.
+
+## Client and server functions
+| Component / source export | Props | Slots / events |
+| --- | --- | --- |
+| UiButton / `@nuxt-layers/ui/button` | type: button (default), submit, reset; variant: primary (default), secondary, link; disabled, busy: boolean | default slot; click: MouseEvent; busy disables native control |
+| UiSelectMenu / `@nuxt-layers/ui/select-menu` | modelValue: string; items: readonly string[]; placeholder: string; disabled, required: boolean | update:modelValue: string (v-model); native select semantics and keyboard type-ahead; unique nonempty options; empty string reserved for placeholder |
+| UiTable / `@nuxt-layers/ui/table` | data: readonly T[]; columns: readonly {accessorKey:string,header:string}[]; label: nonempty localised string; rowKey?: keyof T & string | optional cell slot {row:T,column,value:unknown,text:string}; default renders primitive values and arrays as text; use unique column keys and stable unique rowKey for changing lists |
+| UiBadge / `@nuxt-layers/ui/badge` | tone: neutral (default), success, warning, error | default slot; no colour-only meaning |
+| UiSurface / `@nuxt-layers/ui/surface` | as: article, aside, div, section (default); labelledBy?: string | default slot |
+
+Example (Vue SFC):
+```vue
+<script setup lang="ts">
+import { UiButton, UiSelectMenu } from '#components'
+import { ref } from 'vue'
+const selected = ref('')
+</script>
+<template>
+  <label>Source <UiSelectMenu v-model="selected" :items="['one','two']" placeholder="Choose source" /></label>
+  <UiButton :disabled="!selected" @click="selected = ''">Clear selection</UiButton>
+</template>
+```
+
+`@nuxt-layers/ui/metadata` exports versioned descriptive JSON for component discovery and future authoring integration. It is not a Page Builder registry, validation engine or permission to execute arbitrary user-authored handlers. Page Builder owns declarative schemas, safe binding, registration, validation and orchestration; consume only approved props and actions.
+
+## Permissions
+Not applicable. Components render already-authorised caller data and emit local intents; server authorisation and mutations remain outside UI. No raw HTML rendering or user code evaluation.
+
+## Screens
+None. First behavioural acceptance is in Logging's consuming presentation, including light/dark themes, keyboard interaction, accessible names, table reflow, scoped controls and automated accessibility checks. Further variants and searchable selection, sorting, paging or rich text are added on actual consumer demand, not presumed implemented. No independent UI dashboard/test application is required for this increment.
+
+## Headless surface
+Not applicable. No server or headless service.
+
+## You will hit this
+The native select intentionally does not emulate a custom popup/listbox or searchable combobox. The table does not sort, fetch, page or mutate data; the consumer controls those operations. Use localised labels and visible status text. Do not override semantic tokens with raw colours. The legacy `@nuxt4-layers/ui/theme` and `tokens.css` exports are retired because they conflict with Theme Manager ownership; no accepted consumers were found in the repository search. Behavioural and accessibility acceptance remains pending until consumer verification passes.
