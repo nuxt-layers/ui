@@ -15,7 +15,9 @@
     "./tailwind.css": "./tailwind.css",
     "./capability": "./capability.json",
     "./alert": "./app/components/UiAlert.vue",
-    "./input": "./app/components/UiInput.vue"
+    "./input": "./app/components/UiInput.vue",
+    "./workspace": "./app/components/UiWorkspace.vue",
+    "./adaptive-row": "./app/components/UiAdaptiveRow.vue"
   },
   "scripts": {
     "typecheck": "nuxt prepare && nuxt typecheck",

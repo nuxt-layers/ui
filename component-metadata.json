@@ -29,6 +29,10 @@
         "busy": {
           "type": "boolean",
           "default": false
+        },
+        "touchTarget": {
+          "type": "boolean",
+          "default": false
         }
       },
       "slots": [
@@ -199,6 +203,28 @@
       "events": [
         "update:modelValue"
       ]
+    },
+    {
+      "id": "UiWorkspace",
+      "export": "./workspace",
+      "props": {},
+      "slots": [
+        "toolbar",
+        "navigation",
+        "default"
+      ],
+      "events": []
+    },
+    {
+      "id": "UiAdaptiveRow",
+      "export": "./adaptive-row",
+      "props": {},
+      "slots": [
+        "default",
+        "actions",
+        "details"
+      ],
+      "events": []
     }
   ]
 }

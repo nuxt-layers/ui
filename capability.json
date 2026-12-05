@@ -15,7 +15,9 @@
     "./tailwind.css",
     "./capability",
     "./alert",
-    "./input"
+    "./input",
+    "./workspace",
+    "./adaptive-row"
   ],
   "owns": [
     "ui-primitives",
