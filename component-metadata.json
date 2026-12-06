@@ -115,8 +115,10 @@
           "enum": [
             "neutral",
             "success",
+            "info",
             "warning",
-            "error"
+            "error",
+            "notification"
           ],
           "default": "neutral"
         }
