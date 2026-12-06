@@ -141,6 +141,10 @@
         },
         "labelledBy": {
           "type": "string"
+        },
+        "bordered": {
+          "type": "boolean",
+          "default": true
         }
       },
       "slots": [
@@ -223,6 +227,49 @@
         "default",
         "actions",
         "details"
+      ],
+      "events": []
+    },
+    {
+      "id": "UiNavigation",
+      "export": "./navigation",
+      "props": {
+        "label": {
+          "type": "string",
+          "required": true
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "key": "string",
+            "to": "RouteLocationRaw",
+            "label": "string",
+            "accessibleLabel": "optional string",
+            "current": "optional boolean"
+          },
+          "required": true
+        }
+      },
+      "slots": [
+        "icon"
+      ],
+      "events": []
+    },
+    {
+      "id": "UiEmptyState",
+      "export": "./empty-state",
+      "props": {
+        "title": {
+          "type": "string",
+          "required": true
+        },
+        "description": {
+          "type": "string"
+        }
+      },
+      "slots": [
+        "icon",
+        "actions"
       ],
       "events": []
     }

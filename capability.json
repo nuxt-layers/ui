@@ -17,7 +17,9 @@
     "./alert",
     "./input",
     "./workspace",
-    "./adaptive-row"
+    "./adaptive-row",
+    "./navigation",
+    "./empty-state"
   ],
   "owns": [
     "ui-primitives",

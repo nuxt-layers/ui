@@ -20,10 +20,13 @@ No service, persistence, authentication or initialisation port. Consumers supply
 | UiBadge / `@nuxt-layers/ui/badge` | tone: neutral (default), success, warning, error | default slot; no colour-only meaning |
 | UiAlert / `@nuxt-layers/ui/alert` | tone: error, success, info (default), warning; title?: string; focusOnMount: boolean (default false) | default slot; alert/status semantics; explicit error focus on mount |
 | UiInput / `@nuxt-layers/ui/input` | modelValue: string; type: text (default), search, email; disabled, required: boolean | update:modelValue: string; native input attributes including id, maxlength and aria-describedby pass through |
-| UiSurface / `@nuxt-layers/ui/surface` | as: article, aside, div, section (default); labelledBy?: string | default slot |
-
+| UiSurface / `@nuxt-layers/ui/surface` | as: article, aside, div, section (default); labelledBy?: string; bordered?: boolean (default true) | default slot |
 | UiWorkspace / `@nuxt-layers/ui/workspace` | none | toolbar, navigation, default; layout reflows below 48rem of available container width; caller owns landmarks and navigation controls |
 | UiAdaptiveRow / `@nuxt-layers/ui/adaptive-row` | none | default, actions, details; actions move below content under 34rem of available row width; details remain full-width |
+| UiNavigation / `@nuxt-layers/ui/navigation` | label: localised landmark name; items: readonly {key:string,to:RouteLocationRaw,label:string,accessibleLabel?:string,current?:boolean}[] | icon slot {item}; genuine Nuxt links, caller supplies authorised destinations and current item, 44px minimum touch targets and wrapping |
+| UiEmptyState / `@nuxt-layers/ui/empty-state` | title: string; description?: string | optional icon and actions slots; use only for confirmed empty results, not loading, errors or denied access |
+
+Navigation is a presentation primitive, not a route registry or authorisation mechanism. Provide unique stable keys, at most one current item, and accessible labels that include the visible wording. Icons are decorative. The selected semantic surface and an underline-shaped bottom indicator distinguish the current page; `aria-current="page"` conveys that state to assistive technology. Empty states render caller-supplied localised text, not inferred outcomes.
 
 The adaptive primitives use intrinsic grids and named CSS containers; thresholds are structural layout constraints, not competing design tokens. Consumers may use the workspace container name `workspace` for local responsive affordances and supply localised labels, selection and focus behaviour. Actions remain in one DOM order. The touch target option is an accessibility minimum, not a new theme scale. Neither primitive owns a route, category, authorisation or business state.
 
