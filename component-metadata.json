@@ -18,7 +18,8 @@
             "primary",
             "secondary",
             "link",
-            "danger"
+            "danger",
+            "quiet"
           ],
           "default": "primary"
         },

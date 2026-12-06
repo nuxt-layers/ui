@@ -14,7 +14,7 @@ No service, persistence, authentication or initialisation port. Consumers supply
 ## Client and server functions
 | Component / source export | Props | Slots / events |
 | --- | --- | --- |
-| UiButton / `@nuxt-layers/ui/button` | type: button (default), submit, reset; variant: primary (default), secondary, link, danger; disabled, busy, touchTarget: boolean (default false; minimum 44 CSS px on both axes when true) | default slot; click: MouseEvent; busy disables native control |
+| UiButton / `@nuxt-layers/ui/button` | type: button (default), submit, reset; variant: primary (default), secondary, link, danger, quiet; disabled, busy, touchTarget: boolean (default false; minimum 44 CSS px on both axes when true) | default slot; click: MouseEvent; busy disables native control |
 | UiSelectMenu / `@nuxt-layers/ui/select-menu` | modelValue: string; items: readonly string[]; placeholder: string; itemLabels?: Readonly<Record<string,string>>; emptyOption?: boolean (default false); disabled, required: boolean | update:modelValue: string (v-model); native select semantics and keyboard type-ahead; unique nonempty options; empty string reserved for placeholder; itemLabels changes display only; emptyOption permits a blank option even when required (native validation remains) |
 | UiTable / `@nuxt-layers/ui/table` | data: readonly T[]; columns: readonly {accessorKey:string,header:string}[]; label: nonempty localised string; rowKey?: keyof T & string | optional cell slot {row:T,column,value:unknown,text:string}; default renders primitive values and arrays as text; use unique column keys and stable unique rowKey for changing lists |
 | UiBadge / `@nuxt-layers/ui/badge` | tone: neutral (default), success, info, warning, error, notification | default slot; passive borderless pill, no colour-only meaning |
@@ -26,7 +26,7 @@ No service, persistence, authentication or initialisation port. Consumers supply
 | UiNavigation / `@nuxt-layers/ui/navigation` | label: localised landmark name; items: readonly {key:string,to:RouteLocationRaw,label:string,accessibleLabel?:string,current?:boolean}[] | icon slot {item}; genuine Nuxt links, caller supplies authorised destinations and current item, 44px minimum touch targets and wrapping |
 | UiEmptyState / `@nuxt-layers/ui/empty-state` | title: string; description?: string | optional icon and actions slots; use only for confirmed empty results, not loading, errors or denied access |
 
-Navigation is a presentation primitive, not a route registry or authorisation mechanism. Provide unique stable keys, at most one current item, and accessible labels that include the visible wording. Icons are decorative. The selected semantic surface and an underline-shaped bottom indicator distinguish the current page; `aria-current="page"` conveys that state to assistive technology. Empty states render caller-supplied localised text, not inferred outcomes.
+For local selection controls (not route navigation), use a quiet button with caller-owned `aria-pressed`; this has a borderless base surface and a semantic selected state. Navigation is a presentation primitive, not a route registry or authorisation mechanism. Provide unique stable keys, at most one current item, and accessible labels that include the visible wording. Icons are decorative. The selected semantic surface and an underline-shaped bottom indicator distinguish the current page; `aria-current="page"` conveys that state to assistive technology. Empty states render caller-supplied localised text, not inferred outcomes.
 
 ### Semantic status presentation
 
