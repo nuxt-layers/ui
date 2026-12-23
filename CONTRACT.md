@@ -1,9 +1,17 @@
 # UI public consumer contract
 
+| Status | Value |
+|---|---|
+| Current | Development increment 1; use pinned reviewed revision for isolated development |
+| Proposed target | Component and interaction primitive compatibility 1.0.0-target, bounded to the documented components below |
+| Acceptance | Not established by this documentation; wider UI capabilities and integrated acceptance remain subject to the approved design |
+
 Development increment 1: generic accessible Vue components; no business state, network calls, permissions, durable state, theme definitions or runtime component registry. Theme Manager is the only authority for effective semantic tokens; UI remains functional without styling. No external component framework.
 
 ## Install
 Use `@nuxt-layers/ui` at the accepted development revision, with Nuxt 4.7.1 and Vue 3.5.46. The host extends the layer (`extends: ['@nuxt-layers/ui']`) once to register the public components. Consumers use their documented names in templates or import them from Nuxt's generated `#components` module. This is the supported typed Nuxt composition boundary, including installed artefact layers. The SFC subpath exports identify component source for discovery; direct TypeScript imports from those subpaths are not currently a verified consumer interface. Include `@import '@nuxt-layers/ui/tailwind.css';` or `@source '<host-relative-path-to-node_modules>/@nuxt-layers/ui/app/components';` in the host's existing Theme Manager Tailwind pipeline. The source stylesheet declares source discovery only; never import a second theme or CSS reset.
+
+Booking consumes only the documented generic component props, events and slots through Nuxt `#components`, together with the published stylesheet discovery path. The host composes Theme Manager's effective semantic theme once; a bundled default is a Theme Manager-provided theme, not an unstyled application. No UI component grants business authority, chooses tenant, caches protected data or substitutes Booking's actions. Loading/unknown/denied states and accessible labels are supplied by the source owner. The proposed compatibility facet is limited to these documented names and their semantics; do not infer supported versions for unpublished rich-text or other UI interfaces, or alter current package declaration before accepted version evidence.
 
 ## Settings
 None. Labels, visible copy, and semantic variants are supplied by the caller. Theme Manager and localisation remain host-composed.
