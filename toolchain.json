@@ -15,7 +15,7 @@
   },
   "frameworkManaged": {
     "nitropack": "2.14.0",
-    "vite": "8.4.0"
+    "vite": "8.4.1"
   },
   "profile": "nuxt-layer-development",
   "source": {

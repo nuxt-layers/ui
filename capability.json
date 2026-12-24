@@ -1,9 +1,45 @@
 {
-  "schemaVersion": 1,
-  "id": "ui",
-  "package": "@nuxt-layers/ui",
-  "kind": "presentation",
-  "description": "Reusable presentation primitives using Theme Manager's public semantic lexicon.",
+  "schemaVersion": "1",
+  "name": "@nuxt-layers/ui",
+  "version": "0.1.0",
+  "classification": "presentation",
+  "status": "target-contract",
+  "provides": [
+    {
+      "capability": "UI",
+      "contractVersion": "1",
+      "interfaces": [
+        "component-library",
+        "interaction-primitives",
+        "rich-text-rendering",
+        "component-metadata",
+        "internationalisation-resources"
+      ]
+    }
+  ],
+  "requires": [
+    {
+      "capability": "SemanticPresentationTheme",
+      "contractVersion": "^1",
+      "optional": false,
+      "interfaces": ["effective-theme"],
+      "purpose": "Effective semantic theme, composed by the host, for application screens."
+    },
+    {
+      "capability": "ErrorNormalisation",
+      "contractVersion": "^1",
+      "optional": false,
+      "interfaces": ["normalise-error"],
+      "purpose": "Safe projection of UI presentation errors."
+    },
+    {
+      "capability": "RichText",
+      "contractVersion": "^1",
+      "optional": true,
+      "interfaces": ["safe-content-tree", "validate-content-tree", "validate-link-destination"],
+      "purpose": "Required only to draw rich-text trees."
+    }
+  ],
   "publicExports": [
     ".",
     "./button",
@@ -21,22 +57,15 @@
     "./navigation",
     "./empty-state"
   ],
-  "owns": [
-    "ui-primitives",
-    "local-interaction-intents",
-    "component-metadata"
+  "ports": [
+    {
+      "port": "provideUiContext",
+      "optional": true,
+      "purpose": "Locale, direction, message overrides, diagnostics and help markers"
+    }
   ],
-  "excludes": [
-    "semantic-presentation-tokens",
-    "theme-validation",
-    "theme-application",
-    "theme-persistence",
-    "authentication",
-    "authorization",
-    "application-navigation",
-    "account-management",
-    "preference-persistence",
-    "page-definition"
-  ],
-  "dependencies": []
+  "integration": {
+    "composition": "extends the layer once; no settings, database, tasks or events",
+    "consumers": "use registered components; bring data and handle emitted intents"
+  }
 }
