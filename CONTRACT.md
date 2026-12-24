@@ -68,3 +68,45 @@ Not applicable. No server or headless service.
 
 ## You will hit this
 The native select intentionally does not emulate a custom popup/listbox or searchable combobox. The table does not sort, fetch, page or mutate data; the consumer controls those operations. Use localised labels and visible status text. Do not override semantic tokens with raw colours. The legacy `@nuxt4-layers/ui/theme` and `tokens.css` exports are retired because they conflict with Theme Manager ownership; no accepted consumers were found in the repository search. Behavioural and accessibility acceptance remains pending until consumer verification passes.
+
+
+## Content Editor presentation facet — UI compatibility 1 (target, additive)
+
+The following public components are the scope required by Content Editor's target contract and the approved [UI presentation record](https://github.com/nuxt-layers/architecture/blob/master/docs/presentation/ui/presentation-record.md). They extend the existing named primitives without changing their props, events, slots, package entry points or defaults. No Content Editor dependency, no persistence or IAM calls. No claim of current availability, release or verification.
+
+Register through the public Nuxt layer and `#components`; use the existing `tailwind.css` discovery and Theme Manager's public `presentation.css` effective semantic vocabulary. No private CSS variables, private theme API, direct theme assignment or additional theme layer. Geometry and keyboard behaviour are the UI owner's responsibility; no extra Theme Manager contract is needed by Content Editor.
+
+```ts
+export type UiDestination = { kind: 'route'; to: import('vue-router').RouteLocationRaw }
+  | { kind: 'url'; href: string }
+```
+
+| Component | Props | Events | Slots / behaviour |
+|---|---|---|---|
+| UiToolbar | label: string (required) | none | default; labelled role=toolbar, one tab stop, arrow navigation between enabled items, Home/End, wraps at narrow widths, no keyboard trap |
+The Editor uses documented existing accessible primitives and native labelled inputs/status controls where appropriate. No new business or presentation authority.
+
+### Rich text
+
+```ts
+export interface UiRichTextReferences {
+  documents?: Readonly<Record<string, { destination: UiDestination }>>   // by documentId
+  assets?: Readonly<Record<string, { src?: string; href?: string }>>     // by assetId
+}
+```
+
+| Component | Properties (default) | Behaviour |
+|---|---|---|
+| `UiRichText` | `nodes: readonly RichTextNode[]`, `profile: RichTextProfile` (required); `references?: UiRichTextReferences`; `headingBase` (`2`, 1 to 6) | Draws the safe tree on server and browser |
+
+`RichTextNode` and `RichTextProfile` are Rich Text's types.
+
+1. **Check before drawing.** UI rejects a tree that is not plain data, has accessors or cycles, exceeds 10 000 nodes or 1 000 000 characters of text in total, or fails `validateRichTextTree(1, nodes, profile)` (depth at most 64). Nothing of a rejected tree is drawn: a localised "content unavailable" state appears, with no detail, and `ui.content_invalid` or `ui.limit_exceeded` is reported.
+2. **Every node kind is drawn** as its semantic element: text, paragraph, emphasis, strong, deletion, block quote, list and item (with order and start), heading, code (as text), link, document link, image, table (first row as column headers, with alignment, in a labelled scrolling region), break and rule. `inline` produces phrasing content only.
+3. **Headings** map depth 1 to `headingBase`, capped at level 6, to fit the surrounding outline.
+4. **References** are resolved only from `references`, which the presenting owner builds for the current user and context. A link to `asset:<id>` uses `assets[id].href`; an image uses `assets[id].src` and the node's alternative text; a document link uses `documents[documentId].destination`. An ordinary link is used when its destination is safe.
+5. **A missing, revoked or unsafe reference** shows the link's text or the image's alternative text, not actionable, with no identifier or reason. It affects nothing else. `ui.reference_unavailable` is reported.
+6. UI never parses source, draws raw HTML, fetches a document or asset, or loads an image that was not supplied as a reference. Ordinary `https` links are followed only when the user activates them.
+
+
+Only current authorised source reference mappings may be supplied. Use site-relative route or safe HTTPS destination; Rich Text destination validation applies; never interpolate arbitrary URL or executable content. `UiRichText` emits no source mutation, and absence/rejection is a localised unavailable state, not successful validation. Its public references are caller-provided and scoped; changed epoch clears them. Existing UiButton, UiInput, UiSelectMenu, UiTable, UiBadge, UiAlert, UiEmptyState, UiSurface, UiWorkspace, UiAdaptiveRow and UiNavigation remain unchanged. Mock the semantic structure, keyboard interaction, disabled prop and unsafe/missing reference behaviour; do not mock owner permission. Renderer uses the approved Rich Text 1 target `validateRichTextTree`; the currently unimplemented provider operations are future implementation work, not missing public contract.
