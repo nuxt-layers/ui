@@ -19,7 +19,7 @@ When implementing:
 - add no component framework or third-party dependency without the licence, security, accessibility and substitutability review the design requires;
 - register `UiRichText` only when Rich Text resolves, and add no parser or second format;
 - declare Error Normalisation as a peer dependency and Rich Text as an optional peer;
-- in the first implementation change, synchronise the toolchain with the accepted catalogue (manifest, record and lockfile together) and make the export check in `scripts/` read `name`, not `package`, from `capability.json`;
+- in the first implementation change, synchronise the toolchain with the accepted catalogue (manifest, record and lockfile together);
 - demonstrate the contract's verification section before claiming behaviour; behaviour is accepted in real presenting consumers, not only in this repository.
 
 Checks are run by CI or the owner: the `check` script in [package.json](package.json) is type-checking and the export and ownership check in `scripts/`.

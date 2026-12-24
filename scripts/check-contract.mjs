@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync, existsSync } from 'node:fs'
 const read = path => JSON.parse(readFileSync(path, 'utf8'))
 const pkg = read('package.json'), metadata = read('component-metadata.json'), descriptor = read('capability.json')
-assert.equal(pkg.name, descriptor.package)
+assert.equal(pkg.name, descriptor.name)
 assert.deepEqual(Object.keys(pkg.exports).sort(), [...descriptor.publicExports].sort())
 assert.equal(metadata.schemaVersion, 1)
 for (const c of metadata.components) {

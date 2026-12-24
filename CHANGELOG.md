@@ -7,6 +7,7 @@ Major changes, newest first.
 - Publish the target public contract `1.0.0-target`. No component or code changed; added components, rich-text drawing, messages, context and error codes are specified and not implemented.
 - Declare capability and infrastructure requirements in the common schema forms; the capability declaration's former `id`, `package`, `kind`, `owns`, `excludes` and `dependencies` members are replaced.
 - Adopt the shared contribution and agent instructions and repository configuration.
+- Fix the export and ownership check to read the package name from `capability.json` `name`.
 
 ## 2026-12-06
 
