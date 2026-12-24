@@ -245,7 +245,7 @@ All are optional and off by default, so existing uses do not change.
 | `UiPagination` | `label: string`, `page: UiPage` (required); `pageSizes?: readonly number[]`; `disabled` (`false`) | `change(request: UiPageRequest)` | Previous and next, position and optional page size. Changing size asks for page 1, or the first cursor page (`cursor: null`, `direction: 'first'`). Cursors are opaque |
 | `UiProgress` | `label: string` (required); `value?: number`; `max` (`100`) | none | Determinate for a finite `value` from 0 to a finite positive `max`, otherwise indeterminate; a supplied invalid value also reports `ui.invalid_input` |
 | `UiStatus` | `state: UiState` (required); `message?: string`; `action?`: `retry`, `refresh`; `actionLabel?: string`; `announce` (`true`) | default; `action(kind: 'retry' \| 'refresh')` | Shows the caller's qualified state with UI's wording unless `message` is given; the slot holds details |
-| `UiToolbar` | `label: string` (required) | default | `role="toolbar"` with one tab stop and arrow-key movement; wraps in narrow containers |
+| `UiToolbar` | `label: string` (required) | default | Labelled `role="toolbar"` with one tab stop, arrow-key movement between enabled items, Home and End, and no keyboard trap; wraps in narrow containers |
 
 `UiStatus` states stay distinct and no state is ever presented as another:
 
@@ -434,6 +434,16 @@ Not applicable: UI is presentation only and no headless artefact may depend on i
 
 UI depends on no artefact that depends on UI. All dependencies are one-way.
 
+### Content Editor presentation facet — UI compatibility 1 (target, additive)
+
+Content Editor's presentation needs, taken from its target design and the *UI conceptual design* ([RESOURCES.md](RESOURCES.md)), are met by the components above. They leave the established primitives unchanged, and UI takes no Content Editor dependency and makes no persistence or IAM call. This is no claim of availability, release or verification.
+
+- **Components.** `UiToolbar` and `UiRichText` as described above, with the existing accessible primitives and native labelled inputs and status controls where appropriate.
+- **Registration and theme.** Through the public Nuxt layer and `#components`, with `tailwind.css` and Theme Manager's `presentation.css`. No private CSS variable or theme API, direct theme assignment or extra theme layer; geometry and keyboard behaviour are UI's, and Content Editor needs no further Theme Manager contract.
+- **References.** Supply only current, authorised source mappings, using a site-relative route or a safe HTTPS destination that also passes Rich Text's destination validation; never interpolate an arbitrary URL or executable content. They are scoped to the caller's context: a changed epoch clears them.
+- **Outcomes.** `UiRichText` changes no source. Its unavailable state for an absent or rejected tree is localised and is not successful validation.
+- **Doubles.** Reproduce the semantic structure, keyboard interaction, the disabled property and unsafe or missing reference behaviour; do not mock the owner's permission.
+
 ## Test doubles
 
 A consumer can develop before the added components exist by registering doubles under the same names in a test or development composition. A conforming double:
@@ -488,7 +498,7 @@ None blocks building a consumer or a double. Each blocks the stated mode until c
 
 | Item | Owner | Blocks |
 |---|---|---|
-| Rich Text's published package does not yet provide `validateRichTextTree` | Rich Text | Implementing and accepting `UiRichText` against the real provider |
+| Rich Text's published package does not yet provide `validateRichTextTree` of its approved compatibility 1 target (provider implementation work, not a missing contract) | Rich Text | Implementing and accepting `UiRichText` against the real provider |
 | Theme Manager's contract lists colour vocabulary but not the type-scale, spacing, radius and focus-width utility names that UI uses from `presentation.css` | Theme Manager | Independent verification of themed geometry |
 | An adapter from Help's `ContextScope` to `UiContextRegistry` (roles `field`, `action` and `error` map to Help's `element` level) is not yet published | Help | Contextual help through markers |
-| Content Editor publishes no contract; its safe preview and toolbar use `UiRichText` and `UiToolbar` | Content Editor | Nothing in UI |
+| No Content Editor contract is on its default branch; the facet for its safe preview and toolbar follows its design | Content Editor | Nothing in UI |
