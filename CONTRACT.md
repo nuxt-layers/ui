@@ -498,6 +498,7 @@ None blocks building a consumer or a double. Each blocks the stated mode until c
 
 | Item | Owner | Blocks |
 |---|---|---|
+| Consumer request from User: a labelled date and date-time input (`UiInput` types are `text`, `search` and `email`). Not part of this contract | UI | Nothing; User uses native inputs styled with semantic classes |
 | Rich Text's published package does not yet provide `validateRichTextTree` of its approved compatibility 1 target (provider implementation work, not a missing contract) | Rich Text | Implementing and accepting `UiRichText` against the real provider |
 | Theme Manager's contract lists colour vocabulary but not the type-scale, spacing, radius and focus-width utility names that UI uses from `presentation.css` | Theme Manager | Independent verification of themed geometry |
 | An adapter from Help's `ContextScope` to `UiContextRegistry` (roles `field`, `action` and `error` map to Help's `element` level) is not yet published | Help | Contextual help through markers |
